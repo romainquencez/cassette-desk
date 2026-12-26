@@ -1,0 +1,129 @@
+:root {
+  /* paper & ink */
+  --paper: #f2e8d2;
+  --paper-2: #e9dcbf;
+  --ink: #1c1a2e;
+  --ink-soft: #4a4560;
+
+  /* the TYPE II stripe */
+  --red: #e2412b;
+  --orange: #f08a24;
+  --yellow: #f5c518;
+  --teal: #1f9e9a;
+  --navy: #23305e;
+  --pink: #ee7aa6;
+  --mint: #9fd8c4;
+
+  /* devices */
+  --lcd: #b7c49c;
+  --lcd-dark: #a3b187;
+  --lcd-ink: #1d2618;
+  --lcd-ghost: rgba(29, 38, 24, 0.09);
+  --amber: #ffb43a;
+  --amber-ghost: rgba(255, 180, 58, 0.1);
+  --plastic-black: #26252c;
+  --plastic-cream: #efe6d2;
+
+  --f-pop: 'Mochiy Pop One', 'Zen Maru Gothic', sans-serif;
+  --f-body: 'Zen Maru Gothic', system-ui, sans-serif;
+  --f-dot: 'DotGothic16', monospace;
+  --f-hand: 'Zen Kurenaido', cursive;
+  --f-tech: 'Michroma', 'Zen Maru Gothic', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 899px) {
+  body {
+    overflow: auto;
+  }
+}
+
+/* Chunky device key, shared by every widget */
+.key {
+  border: 0;
+  border-radius: 5px;
+  padding: 6px 9px;
+  font: 400 8px/1 var(--f-tech);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: linear-gradient(#fdfdfb, #cfcfd4);
+  box-shadow:
+    0 3px 0 #77777f,
+    0 4px 6px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 #fff;
+  transition: transform 0.05s;
+}
+.key:active,
+.key.down {
+  transform: translateY(3px);
+  box-shadow:
+    0 0 0 #77777f,
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 #fff;
+}
+.key.red {
+  color: #fff;
+  background: linear-gradient(#ff7a62, var(--red));
+  box-shadow:
+    0 3px 0 #8e2316,
+    0 4px 6px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.key.red:active,
+.key.red.down {
+  box-shadow: 0 0 0 #8e2316;
+}
+
+/* LCD glass */
+.lcd {
+  position: relative;
+  border-radius: 6px;
+  background:
+    linear-gradient(170deg, rgba(255, 255, 255, 0.35), transparent 40%),
+    var(--lcd);
+  color: var(--lcd-ink);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.25),
+    0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.lcd.amber {
+  background:
+    linear-gradient(170deg, rgba(255, 255, 255, 0.06), transparent 40%),
+    #1a1208;
+  color: var(--amber);
+  text-shadow: 0 0 6px rgba(255, 180, 58, 0.6);
+}
+
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
